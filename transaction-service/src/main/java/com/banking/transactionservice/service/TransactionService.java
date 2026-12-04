@@ -55,7 +55,7 @@ public class TransactionService {
 
       Transaction transaction = new Transaction();
       transaction.setSenderAccountNumber(request.getSenderAccountNumber());
-      transaction.setSenderAccountNumber(request.getSenderAccountNumber());
+      transaction.setReceiverAccountNumber(request.getReceiverAccountNumber());
       transaction.setAmount(request.getAmount());
       transaction.setType(TransactionType.TRANSFER);
       transaction.setStatus(TransactionStatus.PROCESSING);
