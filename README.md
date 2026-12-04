@@ -9,6 +9,7 @@ Six independent microservices: Account, Transaction, Fraud Detection, Payment, N
 Saga-style money transfers: debit sender, publish event, fraud check, then complete (credit receiver) or compensate (refund)
 Rule-based fraud engine on Redis:
 High transaction velocity (too many transfers in the last minute)
+Unusually high amount compared with recent behaviour
 Transfer exceeding a configurable share of account balance (90% by default)
 OTP step-up verification for suspicious transfers, stored in Redis with a 5-minute expiry
 Automatic account blocking and refund on invalid or expired OTP
@@ -86,17 +87,6 @@ mvn spring-boot:run
 
 Start order: Account, Transaction, Fraud Detection, Payment, Notification, then the API Gateway.
 
-API Overview
-
-All requests go through the API Gateway. Add your actual routes and example requests here:
-
-Method	Endpoint	Description
-POST	/<accounts-route>	Create an account
-POST	/<transactions-route>/transfer	Initiate a fund transfer
-POST	/<transactions-route>/verify-otp	Verify OTP for a flagged transfer
-POST	/<payments-route>/create-order	Create a Razorpay payment order
-POST	/<payments-route>/webhook	Razorpay webhook receiver
-<!-- Replace the placeholder routes above with the real ones from your controllers. -->
 Project Structure
 frauddetection/
 ├── account-service/
@@ -105,8 +95,8 @@ frauddetection/
 ├── payment-service/
 ├── notification-service/
 ├── api-gateway/
-└── docker-compose.yml
-<!-- Adjust the folder names to match the repository. -->
+├── docker-compose.yml
+└── pom.xml
 Limitations & Future Work
 
 This is a prototype. Before production use it would need:
