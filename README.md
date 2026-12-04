@@ -9,7 +9,6 @@ Six independent microservices: Account, Transaction, Fraud Detection, Payment, N
 Saga-style money transfers: debit sender, publish event, fraud check, then complete (credit receiver) or compensate (refund)
 Rule-based fraud engine on Redis:
 High transaction velocity (too many transfers in the last minute)
-Unusually high amount compared with recent behaviour
 Transfer exceeding a configurable share of account balance (90% by default)
 OTP step-up verification for suspicious transfers, stored in Redis with a 5-minute expiry
 Automatic account blocking and refund on invalid or expired OTP
